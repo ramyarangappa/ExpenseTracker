@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Expense Tracker</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div class="container auth-container">
+
+    <h1>💰 Expense Tracker</h1>
+    <p class="subtitle">Login to manage your expenses</p>
+
+    <p th:if="${param.error}" class="error-msg">Invalid username or password.</p>
+    <p th:if="${param.logout}" class="success-msg">You have been logged out.</p>
+    <p th:if="${param.registered}" class="success-msg">Account created successfully. Please log in.</p>
+
+    <form th:action="@{/login}" method="post" onsubmit="return validateAuthForm()">
+
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter Username"
+                    required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter Password"
+                    required>
+        </div>
+
+        <div class="button-group">
+            <button type="submit" class="btn save-btn">Login</button>
+        </div>
+
+    </form>
+
+    <p class="auth-switch">Don't have an account? <a th:href="@{/signup}">Sign up</a></p>
+
+</div>
+
+<script th:src="@{/script.js}"></script>
+
+</body>
+</html>

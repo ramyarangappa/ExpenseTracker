@@ -1,0 +1,243 @@
+/* Reset */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* Body */
+body{
+    background:#f4f6f9;
+    padding:30px;
+}
+
+/* Main Container */
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:auto;
+    background:#fff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Top Bar */
+.top-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.welcome-text{
+    font-weight:bold;
+    color:#2c3e50;
+}
+
+.logout-form{
+    margin:0;
+}
+
+.logout-btn{
+    background:#7f8c8d;
+    padding:8px 16px;
+    font-size:14px;
+}
+
+/* Auth Pages */
+.auth-container{
+    max-width:420px;
+}
+
+.auth-switch{
+    text-align:center;
+    margin-top:20px;
+    color:#555;
+}
+
+.auth-switch a{
+    color:#3498db;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.auth-switch a:hover{
+    text-decoration:underline;
+}
+
+.error-msg{
+    background:#fdecea;
+    color:#c0392b;
+    padding:10px 14px;
+    border-radius:5px;
+    margin-bottom:15px;
+    text-align:center;
+}
+
+.success-msg{
+    background:#eafaf1;
+    color:#27ae60;
+    padding:10px 14px;
+    border-radius:5px;
+    margin-bottom:15px;
+    text-align:center;
+}
+
+/* Heading */
+h1{
+    text-align:center;
+    color:#2c3e50;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#666;
+    margin-bottom:25px;
+}
+
+/* Total Expense Card */
+.total-card{
+    background:#3498db;
+    color:white;
+    padding:15px;
+    border-radius:8px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+/* Buttons */
+.btn{
+    display:inline-block;
+    text-decoration:none;
+    color:white;
+    padding:10px 18px;
+    border-radius:5px;
+    border:none;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.add-btn{
+    background:#27ae60;
+}
+
+.save-btn{
+    background:#27ae60;
+}
+
+.edit-btn{
+    background:#f39c12;
+}
+
+.delete-btn{
+    background:#e74c3c;
+}
+
+.cancel-btn{
+    background:#7f8c8d;
+}
+
+.btn:hover{
+    opacity:0.9;
+}
+
+/* Table */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+table th{
+    background:#2c3e50;
+    color:white;
+    padding:12px;
+}
+
+table td{
+    text-align:center;
+    padding:12px;
+    border-bottom:1px solid #ddd;
+}
+
+table tr:nth-child(even){
+    background:#f9f9f9;
+}
+
+table tr:hover{
+    background:#f1f1f1;
+}
+
+/* Form */
+form{
+    margin-top:20px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:bold;
+}
+
+input,
+select{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:15px;
+}
+
+input:focus,
+select:focus{
+    outline:none;
+    border-color:#3498db;
+}
+
+/* Button Group */
+.button-group{
+    margin-top:20px;
+}
+
+.button-group .btn{
+    margin-right:10px;
+}
+
+/* Empty Message */
+.no-data{
+    text-align:center;
+    color:#888;
+    font-size:18px;
+    margin-top:20px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+    .container{
+        width:100%;
+        padding:20px;
+    }
+
+    table{
+        font-size:14px;
+    }
+
+    .btn{
+        padding:8px 12px;
+        font-size:14px;
+    }
+
+    .total-card{
+        font-size:18px;
+    }
+}

@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Tracker</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <span class="welcome-text">Welcome, <span sec:authentication="name"></span></span>
+        <form th:action="@{/logout}" method="post" class="logout-form">
+            <button type="submit" class="btn logout-btn">Logout</button>
+        </form>
+    </div>
+
+    <h1>💰 Expense Tracker</h1>
+    <p class="subtitle">Manage your daily expenses easily</p>
+
+    <!-- Total Expense -->
+    <div class="total-card">
+        Total Expense : ₹ <span th:text="${totalExpense}"></span>
+    </div>
+
+    <!-- Add Expense Button -->
+    <div style="margin-bottom:20px;">
+        <a th:href="@{/add}" class="btn add-btn">
+            + Add Expense
+        </a>
+    </div>
+
+    <!-- Expense Table -->
+    <table>
+
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Amount (₹)</th>
+            <th>Category</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:if="${#lists.isEmpty(expenses)}">
+            <td colspan="5" class="no-data">
+                No Expenses Found
+            </td>
+        </tr>
+
+        <tr th:each="expense : ${expenses}">
+            <td th:text="${expense.id}"></td>
+
+            <td th:text="${expense.amount}"></td>
+
+            <td th:text="${expense.category}"></td>
+
+            <td th:text="${expense.date}"></td>
+
+            <td>
+
+                <a th:href="@{/edit/{id}(id=${expense.id})}"
+                   class="btn edit-btn">
+                    Edit
+                </a>
+
+                <a th:href="@{/delete/{id}(id=${expense.id})}"
+                   class="btn delete-btn"
+                   onclick="return confirmDelete()">
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script th:src="@{/script.js}"></script>
+
+</body>
+</html>
